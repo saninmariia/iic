@@ -1,0 +1,250 @@
+{% extends "base.html" %}
+
+{% block title %}
+MidasForesight — AI Forecast
+{% endblock %}
+
+{% block content %}
+
+<h1>AI Currency Forecast</h1>
+
+<p>
+    Прогнозування валютних курсів
+    на основі нейронних мереж LSTM.
+</p>
+
+
+<form method="get">
+
+    <label>Валютна пара:</label>
+
+    <select name="pair">
+
+        {% for pair in pairs %}
+
+            <option value="{{ pair }}"
+                {% if pair == selected_pair %}selected{% endif %}>
+                {{ pair }}
+            </option>
+
+        {% endfor %}
+
+    </select>
+
+    <button type="submit">
+        Сформувати прогноз
+    </button>
+
+</form>
+
+
+{% if error %}
+
+    <section class="card">
+        <p class="negative">{{ error }}</p>
+    </section>
+
+{% endif %}
+
+
+{% if result %}
+
+<section class="card">
+
+    <h2>{{ result.pair }} — LSTM Forecast</h2>
+
+    <p>
+        Дата останніх даних:
+        {{ result.current_date|date:"d.m.Y" }}
+    </p>
+
+    <p>
+        Дата прогнозу:
+        {{ result.forecast_date|date:"d.m.Y" }}
+    </p>
+
+    <p>Горизонт прогнозування: 7 днів</p>
+
+</section>
+
+
+<div class="card-grid">
+
+    <section class="card">
+
+        <p>Останній доступний курс</p>
+
+        <h2>
+            {{ result.current_rate|floatformat:8 }} USD
+        </h2>
+
+    </section>
+
+
+    <section class="card">
+
+        <p>Прогнозований курс</p>
+
+        <h2>
+            {{ result.predicted_rate|floatformat:8 }} USD
+        </h2>
+
+    </section>
+
+
+    <section class="card">
+
+        <p>Очікувана тенденція</p>
+
+        {% if result.direction == "Зростання" %}
+
+            <h2 class="positive">↗ Зростання</h2>
+
+        {% elif result.direction == "Падіння" %}
+
+            <h2 class="negative">↘ Падіння</h2>
+
+        {% else %}
+
+            <h2>→ Стабільність</h2>
+
+        {% endif %}
+
+        <p>
+            Зміна:
+            {{ result.predicted_change|floatformat:4 }}%
+        </p>
+
+    </section>
+
+</div>
+
+
+<section class="card">
+
+    <h2>Model Performance</h2>
+
+    <div class="card-grid">
+
+        <div class="card">
+
+            <p>MAE</p>
+            <h2>{{ result.metrics.mae|floatformat:4 }}</h2>
+
+        </div>
+
+        <div class="card">
+
+            <p>RMSE</p>
+            <h2>{{ result.metrics.rmse|floatformat:4 }}</h2>
+
+        </div>
+
+        <div class="card">
+
+            <p>Direction Accuracy</p>
+
+            <h2>
+                {{ result.metrics.direction_accuracy|floatformat:2 }}%
+            </h2>
+
+        </div>
+
+        <div class="card">
+
+            <p>Training Epochs</p>
+
+            <h2>{{ result.metrics.epochs }}</h2>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="card">
+
+    <h2>AI vs Baseline</h2>
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Метрика</th>
+                    <th>LSTM</th>
+                    <th>Baseline</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+
+                    <td>MAE</td>
+
+                    <td>
+                        {{ result.metrics.mae|floatformat:4 }}
+                    </td>
+
+                    <td>
+                        {{ result.metrics.baseline_mae|floatformat:4 }}
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td>Direction Accuracy</td>
+
+                    <td>
+                        {{ result.metrics.direction_accuracy|floatformat:2 }}%
+                    </td>
+
+                    <td>
+                        {{ result.metrics.baseline_accuracy|floatformat:2 }}%
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    {% if result.metrics.mae >= result.metrics.baseline_mae %}
+
+        <p style="color: var(--gold);">
+
+            Увага: за тестовою похибкою MAE
+            модель не перевершує базовий прогноз.
+
+        </p>
+
+    {% endif %}
+
+    <p>
+        Експериментальний прогноз нейронної мережі.
+        Не призначений для прийняття фінансових рішень.
+    </p>
+
+</section>
+
+{% endif %}
+
+
+<a class="btn" href="{% url 'market:dashboard' %}">
+    Валютний ринок
+</a>
+
+<a class="btn" href="{% url 'polls:survey' %}">
+    Midas Pulse
+</a>
+
+{% endblock %}

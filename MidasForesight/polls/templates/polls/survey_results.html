@@ -1,0 +1,347 @@
+{% extends "base.html" %}
+
+{% block title %}
+MidasForesight — Expectation vs Reality
+{% endblock %}
+
+
+{% block content %}
+
+<h1>Expectation vs Reality</h1>
+
+<p>
+    Порівняння ваших відповідей із фактичними
+    змінами валютних курсів.
+</p>
+
+
+<section class="card">
+
+    <h2>Ваш результат</h2>
+
+    <p>
+        Період:
+        {{ survey_session.start_date|date:"d.m.Y" }}
+        —
+        {{ survey_session.end_date|date:"d.m.Y" }}
+    </p>
+
+    <div class="card-grid">
+
+        <div class="card">
+
+            <p>Точність відповідей</p>
+
+            <h1>
+
+                {% if evaluated > 0 %}
+
+                    {{ accuracy|floatformat:1 }}%
+
+                {% else %}
+
+                    —
+
+                {% endif %}
+
+            </h1>
+
+        </div>
+
+        <div class="card">
+
+            <p>Правильних відповідей</p>
+
+            <h1>{{ correct }} / {{ evaluated }}</h1>
+
+        </div>
+
+    </div>
+
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Валюта</th>
+                    <th>Ваша відповідь</th>
+                    <th>Реальність</th>
+                    <th>Зміна курсу</th>
+                    <th>Результат</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for row in rows %}
+
+                <tr>
+
+                    <td>
+                        <strong>{{ row.pair }}</strong>
+                    </td>
+
+
+                    <td>
+
+                        {% if row.user_direction == "up" %}
+
+                            <span class="positive">
+                                ↗ Зростання
+                            </span>
+
+                        {% elif row.user_direction == "down" %}
+
+                            <span class="negative">
+                                ↘ Падіння
+                            </span>
+
+                        {% elif row.user_direction == "flat" %}
+
+                            → Стабільність
+
+                        {% else %}
+
+                            Не знаю
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <td>
+
+                        {% if row.actual == "up" %}
+
+                            <span class="positive">
+                                ↗ Зростання
+                            </span>
+
+                        {% elif row.actual == "down" %}
+
+                            <span class="negative">
+                                ↘ Падіння
+                            </span>
+
+                        {% elif row.actual == "flat" %}
+
+                            → Стабільність
+
+                        {% else %}
+
+                            Немає даних
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <td>
+
+                        {% if row.change is not None %}
+
+                            {% if row.change > 0 %}
+
+                                <span class="positive">
+                                    +{{ row.change|floatformat:2 }}%
+                                </span>
+
+                            {% elif row.change < 0 %}
+
+                                <span class="negative">
+                                    {{ row.change|floatformat:2 }}%
+                                </span>
+
+                            {% else %}
+
+                                0.00%
+
+                            {% endif %}
+
+                        {% else %}
+
+                            —
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <td>
+
+                        {% if row.correct == True %}
+
+                            <span class="positive">
+                                ✓ Правильно
+                            </span>
+
+                        {% elif row.correct == False %}
+
+                            <span class="negative">
+                                ✕ Помилка
+                            </span>
+
+                        {% else %}
+
+                            — Не оцінюється
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<section class="card">
+
+    <h2>Midas Pulse — Crowd Intelligence</h2>
+
+    <p>
+        Колективні уявлення користувачів щодо
+        зміни валютних курсів за той самий період.
+    </p>
+
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Валюта</th>
+                    <th>Зростання</th>
+                    <th>Падіння</th>
+                    <th>Стабільність</th>
+                    <th>Не знаю</th>
+                    <th>CSI</th>
+                    <th>Відповідей</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for item in sentiment_data %}
+
+                <tr>
+
+                    <td>
+                        <strong>{{ item.pair }}</strong>
+                    </td>
+
+                    <td class="positive">
+                        {{ item.up_percent|floatformat:1 }}%
+                    </td>
+
+                    <td class="negative">
+                        {{ item.down_percent|floatformat:1 }}%
+                    </td>
+
+                    <td>
+                        {{ item.flat_percent|floatformat:1 }}%
+                    </td>
+
+                    <td>
+                        {{ item.unknown_percent|floatformat:1 }}%
+                    </td>
+
+
+                    <td>
+
+                        {% if item.sentiment is not None %}
+
+                            {% if item.sentiment > 0 %}
+
+                                <span class="positive">
+                                    +{{ item.sentiment|floatformat:1 }}
+                                </span>
+
+                            {% elif item.sentiment < 0 %}
+
+                                <span class="negative">
+                                    {{ item.sentiment|floatformat:1 }}
+                                </span>
+
+                            {% else %}
+
+                                0.0
+
+                            {% endif %}
+
+                        {% else %}
+
+                            —
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>{{ item.total }}</td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="7">
+                        Недостатньо даних для колективної
+                        статистики.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <p>
+        Currency Sentiment Index (CSI) —
+        показник балансу позитивних і негативних
+        валютних очікувань у діапазоні від −100 до +100.
+    </p>
+
+    <p>
+        Статистика враховує кількість відповідей,
+        а не кількість унікальних користувачів.
+    </p>
+
+</section>
+
+
+<div class="card">
+
+    <a class="btn" href="{% url 'polls:survey' %}">
+        Пройти опитування ще раз
+    </a>
+
+    <a class="btn" href="{% url 'market:dashboard' %}">
+        Валютні графіки
+    </a>
+
+    <a class="btn" href="{% url 'forecast:dashboard' %}">
+        Прогноз нейромережі
+    </a>
+
+</div>
+
+
+{% endblock %}

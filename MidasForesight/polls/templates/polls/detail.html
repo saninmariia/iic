@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}
+MidasForesight — Vote
+{% endblock %}
+
+{% block content %}
+
+<h1>Валютне опитування</h1>
+
+
+<section class="card">
+
+    <h2>{{ question.question_text }}</h2>
+
+    <p>Оберіть один варіант відповіді.</p>
+
+</section>
+
+
+{% if error_message %}
+
+    <p class="negative">
+        {{ error_message }}
+    </p>
+
+{% endif %}
+
+
+<form action="{% url 'polls:vote' question.id %}"
+      method="post">
+
+    {% csrf_token %}
+
+    <div class="card-grid">
+
+        {% for choice in question.choice_set.all %}
+
+            <label class="vote-option">
+
+                <input
+                    type="radio"
+                    name="choice"
+                    value="{{ choice.id }}"
+                    required
+                >
+
+                <span>{{ choice.choice_text }}</span>
+
+            </label>
+
+        {% endfor %}
+
+    </div>
+
+    <p>
+
+        <button type="submit">
+            Проголосувати
+        </button>
+
+    </p>
+
+</form>
+
+
+<a href="{% url 'polls:index' %}">
+
+    Повернутися до опитувань
+
+</a>
+
+{% endblock %}

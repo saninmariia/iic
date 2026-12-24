@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}
+MidasForesight — Home
+{% endblock %}
+
+{% block content %}
+
+<section class="card">
+
+    <h1>MidasForesight</h1>
+
+    <h2>Where human intuition meets artificial intelligence</h2>
+
+    <p>
+        Інтелектуальна інформаційно-аналітична система
+        прогнозування валютних курсів та дослідження
+        колективних економічних очікувань.
+    </p>
+
+</section>
+
+<div class="card-grid">
+
+    <section class="card">
+
+        <h2>Currency Market</h2>
+
+        <p>
+            Історичні валютні курси, динаміка
+            та інтерактивні графіки.
+        </p>
+
+        <a class="btn"
+           href="{% url 'market:dashboard' %}">
+            Переглянути ринок
+        </a>
+
+    </section>
+
+    <section class="card">
+
+        <h2>AI Forecast</h2>
+
+        <p>
+            Семиденне прогнозування валютних курсів
+            на основі нейронних мереж LSTM.
+        </p>
+
+        <a class="btn"
+           href="{% url 'forecast:dashboard' %}">
+            Отримати прогноз
+        </a>
+
+    </section>
+
+    <section class="card">
+
+        <h2>Midas Pulse</h2>
+
+        <p>
+            Порівняйте власні економічні уявлення
+            з фактичними валютними даними.
+        </p>
+
+        <a class="btn"
+           href="{% url 'polls:survey' %}">
+            Пройти опитування
+        </a>
+
+    </section>
+
+</div>
+
+{% endblock %}

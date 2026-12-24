@@ -1,0 +1,73 @@
+[
+    {
+        "model": "polls.question",
+        "pk": 1,
+        "fields": {
+            "question_text": "Яку валюту ви вважаєте найбільш стабільною?",
+            "pub_date": "2026-12-24T00:00:00Z"
+        }
+    },
+    {
+        "model": "polls.choice",
+        "pk": 1,
+        "fields": {
+            "question": 1,
+            "choice_text": "USD — US Dollar",
+            "votes": 0
+        }
+    },
+    {
+        "model": "polls.choice",
+        "pk": 2,
+        "fields": {
+            "question": 1,
+            "choice_text": "EUR — Euro",
+            "votes": 0
+        }
+    },
+    {
+        "model": "polls.choice",
+        "pk": 3,
+        "fields": {
+            "question": 1,
+            "choice_text": "CNY — Chinese Yuan",
+            "votes": 0
+        }
+    },
+    {
+        "model": "polls.choice",
+        "pk": 4,
+        "fields": {
+            "question": 1,
+            "choice_text": "GBP — British Pound",
+            "votes": 0
+        }
+    },
+    {
+        "model": "polls.choice",
+        "pk": 5,
+        "fields": {
+            "question": 1,
+            "choice_text": "UAH — Ukrainian Hryvnia",
+            "votes": 0
+        }
+    },
+    {
+        "model": "polls.choice",
+        "pk": 6,
+        "fields": {
+            "question": 1,
+            "choice_text": "JPY — Japanese Yen",
+            "votes": 0
+        }
+    },
+    {
+        "model": "polls.choice",
+        "pk": 7,
+        "fields": {
+            "question": 1,
+            "choice_text": "CHF — Swiss Franc",
+            "votes": 0
+        }
+    }
+]

@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block title %}
+MidasForesight — Midas Pulse
+{% endblock %}
+
+{% block content %}
+
+<h1>Midas Pulse</h1>
+
+<p>
+    Дослідження колективних економічних уявлень.
+</p>
+
+
+<section class="card">
+
+    <h2>
+        Як, на вашу думку, змінилися валютні курси?
+    </h2>
+
+    <p>
+
+        Період:
+
+        {{ start_date|date:"d.m.Y" }}
+
+        —
+
+        {{ end_date|date:"d.m.Y" }}
+
+    </p>
+
+    <p>
+
+        Оцініть тенденцію кожної валюти
+        відносно долара США.
+
+    </p>
+
+</section>
+
+
+{% if error %}
+
+    <p class="negative">
+        Заповніть усі відповіді.
+    </p>
+
+{% endif %}
+
+
+<form method="post">
+
+    {% csrf_token %}
+
+    <div class="card-grid">
+
+        {% for pair in pairs %}
+
+        <section class="card">
+
+            <h2>{{ pair }}</h2>
+
+            <label for="currency{{ forloop.counter }}">
+                Очікувана зміна
+            </label>
+
+            <select
+                id="currency{{ forloop.counter }}"
+                name="{{ pair }}"
+                required
+            >
+
+                <option value="">
+                    Оберіть відповідь
+                </option>
+
+                <option value="up">
+                    ↗ Зросла
+                </option>
+
+                <option value="flat">
+                    → Стабільна
+                </option>
+
+                <option value="down">
+                    ↘ Впала
+                </option>
+
+                <option value="unknown">
+                    Не знаю
+                </option>
+
+            </select>
+
+        </section>
+
+        {% endfor %}
+
+    </div>
+
+
+    <button type="submit">
+        Порівняти з реальністю
+    </button>
+
+</form>
+
+
+<a href="{% url 'polls:index' %}">
+    Повернутися до інших опитувань
+</a>
+
+{% endblock %}

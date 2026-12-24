@@ -1,0 +1,83 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}MidasForesight{% endblock %}
+    </title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/style.css' %}">
+
+    {% block extra_head %}{% endblock %}
+
+</head>
+
+<body>
+
+    <header class="navbar" style="background: #182538 !important;">
+
+        <a class="brand" href="/">
+    <img
+        src="{% static 'images/midaslogo.jpeg' %}"
+        alt="MidasForesight"
+        width="190"
+        height="38"
+        style="
+            width: 190px !important;
+            height: 38px !important;
+            max-width: 100%;
+            object-fit: contain;
+            display: block;
+        "
+    >
+</a>
+
+        <nav class="navigation">
+
+            <a href="/">Головна</a>
+
+            <a href="{% url 'market:dashboard' %}">
+                Валютний ринок
+            </a>
+
+            <a href="{% url 'forecast:dashboard' %}">
+                AI Forecast
+            </a>
+
+            <a href="{% url 'polls:survey' %}">
+                Midas Pulse
+            </a>
+
+            <a href="{% url 'polls:index' %}">
+                Опитування
+            </a>
+
+        </nav>
+
+    </header>
+
+    <main class="container">
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+    <footer class="footer">
+
+        MidasForesight © {% now "Y" %} |
+        Sanin Mariia |
+        Django & TensorFlow
+
+    </footer>
+
+</body>
+</html>

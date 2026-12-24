@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}
+MidasForesight — Polls
+{% endblock %}
+
+{% block content %}
+
+<h1>Валютні опитування</h1>
+
+<p>
+    Дослідження економічних поглядів та довіри
+    користувачів до різних валют.
+</p>
+
+
+<div class="card-grid">
+
+    {% for question in questions %}
+
+        <section class="card">
+
+            <h2>{{ question.question_text }}</h2>
+
+            <p>
+                Опубліковано:
+                {{ question.pub_date|date:"d.m.Y" }}
+            </p>
+
+            <a class="btn"
+               href="{% url 'polls:detail' question.id %}">
+
+                Проголосувати
+
+            </a>
+
+            <p>
+
+                <a href="{% url 'polls:results' question.id %}">
+
+                    Переглянути результати
+
+                </a>
+
+            </p>
+
+        </section>
+
+    {% empty %}
+
+        <section class="card">
+
+            <p>Наразі немає доступних опитувань.</p>
+
+        </section>
+
+    {% endfor %}
+
+</div>
+
+
+<section class="card">
+
+    <h2>Midas Pulse</h2>
+
+    <p>
+        Перевірте власне сприйняття валютного ринку
+        та порівняйте відповіді з реальністю.
+    </p>
+
+    <a class="btn" href="{% url 'polls:survey' %}">
+        Пройти розширене опитування
+    </a>
+
+</section>
+
+{% endblock %}

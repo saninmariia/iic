@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}
+MidasForesight — Poll Results
+{% endblock %}
+
+{% block content %}
+
+<h1>Результати опитування</h1>
+
+
+<section class="card">
+
+    <h2>{{ question.question_text }}</h2>
+
+    <p>Загальна кількість голосів</p>
+
+    <h1>{{ total_votes }}</h1>
+
+</section>
+
+
+<section class="card">
+
+    <h2>Розподіл голосів</h2>
+
+    {% for choice in choices %}
+
+        <div class="poll-result">
+
+            <div class="poll-result-header">
+
+                <strong>
+                    {{ choice.choice_text }}
+                </strong>
+
+                <span>
+
+                    {{ choice.percentage|floatformat:1 }}%
+
+                </span>
+
+            </div>
+
+            <progress
+
+                value="{{ choice.percentage|stringformat:'f' }}"
+
+                max="100"
+
+            ></progress>
+
+            <p>
+
+                Кількість голосів: {{ choice.votes }}
+
+            </p>
+
+        </div>
+
+    {% endfor %}
+
+</section>
+
+
+<a class="btn" href="{% url 'polls:index' %}">
+
+    Інші опитування
+
+</a>
+
+<a class="btn" href="{% url 'polls:survey' %}">
+
+    Midas Pulse
+
+</a>
+
+{% endblock %}
