@@ -6,12 +6,14 @@ charset-normalizer==3.5.3
 cloudpickle==3.1.3
 contourpy==1.4.0
 cycler==0.12.1
+dj-database-url==3.2.0
 Django==5.2.20
 flatbuffers==26.12.11
 fonttools==4.69.1
 gast==0.7.0
 google-pasta==0.2.0
 grpcio==1.86.1
+gunicorn==27.0.1
 h5py==3.15.1
 idna==3.22
 joblib==1.6.0
@@ -31,6 +33,8 @@ packaging==26.4
 pandas==3.1.2
 pillow==13.0.0
 protobuf==7.37.1
+psycopg==3.3.11
+psycopg-binary==3.3.11
 Pygments==2.21.1
 pyparsing==3.3.4
 python-dateutil==4.0.0
@@ -47,4 +51,5 @@ typing_extensions==4.16.0
 tzdata==2026.6
 urllib3==2.8.1
 wheel==0.48.0
+whitenoise==6.12.0
 wrapt==2.5.2
